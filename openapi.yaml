@@ -1,0 +1,130 @@
+openapi: 3.0.0
+info:
+  title: Payment Gateway API
+  description: API documentation for the Payment Gateway system.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+paths:
+  /health:
+    get:
+      summary: Health Check
+      description: Returns the health status of the system.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "ok"
+  /api/v1/orders:
+    post:
+      summary: Create Order
+      description: Creates a new order.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: integer
+                  example: 50000
+                currency:
+                  type: string
+                  example: "INR"
+                receipt:
+                  type: string
+                  example: "receipt_123"
+      responses:
+        '201':
+          description: Order created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "order_123"
+  /api/v1/payments:
+    post:
+      summary: Create Payment
+      description: Creates a new payment for an order.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                order_id:
+                  type: string
+                  example: "order_123"
+                method:
+                  type: string
+                  enum: [upi, card]
+                  example: "upi"
+                vpa:
+                  type: string
+                  example: "user@bank"
+                card:
+                  type: object
+                  properties:
+                    number:
+                      type: string
+                      example: "4242424242424242"
+                    expiry_month:
+                      type: string
+                      example: "12"
+                    expiry_year:
+                      type: string
+                      example: "2025"
+                    cvv:
+                      type: string
+                      example: "123"
+                    holder_name:
+                      type: string
+                      example: "John Doe"
+      responses:
+        '201':
+          description: Payment created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "pay_123"
+  /api/v1/payments/{payment_id}:
+    get:
+      summary: Get Payment
+      description: Retrieves the details of a payment.
+      parameters:
+        - name: payment_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "pay_123"
+      responses:
+        '200':
+          description: Payment details retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "pay_123"
+                  status:
+                    type: string
+                    example: "success"

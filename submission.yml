@@ -1,0 +1,21 @@
+# submission.yml
+
+setup:
+  - docker-compose build
+
+start:
+  - docker-compose up -d
+
+# Test commands to verify the application functionality
+test:
+  - docker exec -it api npm test
+
+# Verify commands to check the application health and functionality
+verify:
+  - curl -X GET http://localhost:8000/health
+  - curl -X GET http://localhost:8000/api/v1/orders
+  - curl -X GET http://localhost:8000/api/v1/payments
+
+# Shutdown commands to gracefully stop all services
+shutdown:
+  - docker-compose down
